@@ -35,6 +35,7 @@ Create a regression test that verifies the improved validation message for a 121
 ### ✅ Allowed
 - Reading repository files and running tests in an isolated sandbox.
 - Creating a new branch and committing to that branch.
+- Creating a new branch (test/duration-121) and committing only to that branch.
 - Running `npm run test`, `npm run lint`, `npm run typecheck`, `npm run build` inside the sandbox.
 - Opening a Pull Request for human review.
 
@@ -66,6 +67,7 @@ If the agent's work is invalid or breaks the build:
 - All agent-generated PRs require **human review and approval** before merging.
 - CI checks (tests, lint, typecheck, build) must pass.
 - The human reviewer verifies that the agent did not modify protected logic (`canBook()`).
+- The human reviewer verifies with `git diff --stat` that only `src/lib/availability.test.ts` changed.
 
 ---
 
