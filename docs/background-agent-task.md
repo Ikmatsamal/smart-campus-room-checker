@@ -2,7 +2,7 @@
 
 **Owner:** "Project Lead" (This is a hypothetical task; no agent was actually executed).
 **Target Issue:** #2 (Add regression test for 121-minute request)
-**Repository:** smart-campuss-room-checker
+**Repository:** smart-campus-room-checker
 
 ## 1. Task for the Background Agent
 
@@ -33,6 +33,7 @@ Create a regression test that verifies the improved validation message for a 121
 - Running `npm run test`, `npm run lint`, `npm run typecheck`, `npm run build` inside the sandbox.
 - Opening a Pull Request for human review.
 - Network access ONLY to the internal npm registry for dependencies (which must be pre-installed in the sandbox).
+- Creating a new branch (test/duration-121) and committing only to that branch.
 
 ### ❌ Forbidden
 - Pushing directly to `main`.
@@ -63,3 +64,4 @@ If the agent's work is invalid or breaks the build:
 - All agent-generated PRs require **human review and approval** before merging.
 - The approver must **NOT** be the person who launched the agent (separation of duties).
 - CI checks (tests, lint, typecheck, build) must pass.
+- The human reviewer verifies with `git diff --stat` that only `src/lib/availability.test.ts` changed.
