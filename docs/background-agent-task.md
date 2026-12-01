@@ -1,11 +1,5 @@
 # Background Agent Task & Security Plan
 
-**Owner:** [Your Name or "Project Lead"] (This is a hypothetical task; no agent was actually executed).
-**Target Issue:** #2 (Add regression test for 121-minute request)
-**Repository:** smart-campuss-room-checker
-
----
-
 ## 1. Task for the Background Agent
 
 The background agent is assigned to work on Issue #2 in an isolated cloud sandbox.
