@@ -151,4 +151,29 @@ describe('checkAvailability', () => {
     const result = checkAvailability({ start: 570, end: 601 }, room, bookings, 540);
     expect(result.available).toBe(false);
   });
+
+  // Issue #2 – regression: 0 minutes is an invalid interval (start === end)
+  it('T20: 720-720 returns the invalid interval message (0 min)', () => {
+    const result = checkAvailability({ start: 720, end: 720 }, makeRoomOpen(), makeDefaultBookings(), DEFAULT_CURRENT_TIME);
+    expect(result.available).toBe(false);
+    if (!result.available) {
+      expect(result.reason).toBe('Start and end must form a valid interval: 0 ≤ start < end ≤ 1440.');
+    }
+  });
+
+  // Issue #2 – regression: exactly 120 minutes stays Available when the room is free
+  it('T21: 720-840 returns Available (exactly 120 min)', () => {
+    const result = checkAvailability({ start: 720, end: 840 }, makeRoomOpen(), makeDefaultBookings(), DEFAULT_CURRENT_TIME);
+    expect(result.available).toBe(true);
+  });
+
+  // Issue #2 – regression: 121 minutes is Unavailable with the new message
+  it('T22: 720-841 returns the new duration message (121 min)', () => {
+    const result = checkAvailability({ start: 720, end: 841 }, makeRoomOpen(), makeDefaultBookings(), DEFAULT_CURRENT_TIME);
+    expect(result.available).toBe(false);
+    if (!result.available) {
+      expect(result.reason).toBe('Booking is 121 minutes long. The maximum is 120 minutes. Please shorten the booking.');
+    }
+  });
+
 });
