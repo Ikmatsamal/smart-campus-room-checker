@@ -3,6 +3,7 @@
 **Reviewer:** Simulated AI multi-agent review (read-only)
 **Target:** PR #3 (duration validation) and PR #4 (regression tests)
 **Reference issue:** #1 (improve feedback for >120 min requests), #2 (tests)
+**Review roles:** Security, Performance, Tests
 **Date:** 2026-12-01
 
 > All findings are marked as:
