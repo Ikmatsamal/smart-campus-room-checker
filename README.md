@@ -20,6 +20,15 @@ npm run typecheck
 npm run build
 ```
 
+## Workflow
+
+Changes go through issues and pull requests: one branch per issue, a PR with a description and test evidence, and at least one human review before merge.
+
+- Tests: `npm test` runs 50 tests (Vitest)
+- AI review notes: `docs/ai-review.md`
+- Background agent task: `docs/background-agent-task.md`
+- Rules for AI agents: `AGENTS.md`
+
 ## Structure
 
 - `src/lib/availability.ts`: availability rules (AC1-AC5), time parsing and formatting
