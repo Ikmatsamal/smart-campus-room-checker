@@ -1,6 +1,6 @@
 # Background Agent Task & Security Plan
 
-**Owner:** Background Agent (asynchronous coding agent)
+**Owner:** "Project Lead" (This is a hypothetical task; no agent was actually executed).
 **Target Issue:** #2 (Add regression test for 121-minute request)
 **Repository:** smart-campus-room-checker
 **Constraint:** Read-only exploration, isolated branch, no direct merges.
@@ -15,49 +15,49 @@ The background agent is assigned to work on Issue #2 in an isolated cloud sandbo
 Create a regression test that verifies the improved validation message for a 121-minute booking request.
 
 ### Inputs provided to the agent
-- The current `main` branch (after PR #3 is merged).
-- Issue #1 (context for the expected message).
-- Issue #2 (acceptance criteria).
+- The current `main` branch (after PR #3 and PR #4 are merged).
+- Issue #1 and Issue #2 (context and acceptance criteria).
 - The `AGENTS.md` rules file.
 
 ### Expected output
 - A new branch named `test/duration-121`.
-- A single commit adding the regression test to `src/lib/availability.test.ts` (or `booking.test.js`).
-- A test that verifies:
-  - `result.available === false`
-  - The reason string explicitly mentions the 121-minute duration and the 120-minute limit.
+- A single commit adding the regression test.
+- A test that verifies `checkAvailability` returns unavailable with a specific reason message.
 - All existing tests still pass.
+- A **diff**, a **test log** (showing the command run and its output), and a **PR description** with test evidence.
 
 ---
 
 ## 2. Security Plan (Allowed vs. Forbidden)
 
 ### ✅ Allowed
-- Reading repository files and running tests in an isolated sandbox.
-- Creating a new branch and committing to that branch.
-- Creating a new branch (test/duration-121) and committing only to that branch.
+- Reading repository files (read-only) in an isolated sandbox.
+- Modifying ONLY `src/lib/availability.test.ts`.
 - Running `npm run test`, `npm run lint`, `npm run typecheck`, `npm run build` inside the sandbox.
 - Opening a Pull Request for human review.
+- Network access ONLY to the internal npm registry for dependencies (which must be pre-installed in the sandbox).
+- Creating a new branch (`test/duration-121`) and committing only to that branch.
 
 ### ❌ Forbidden
 - Pushing directly to `main`.
 - Merging its own Pull Request.
-- Modifying `canBook()` logic in `src/lib/booking.js`.
-- Accessing the network, external APIs, or real personal data.
+- Modifying the production logic (`src/lib/availability.ts`).
+- Accessing external APIs, real personal data, or production environments.
 - Reading, writing, or exposing secrets, tokens, or environment variables.
+- Production access and deployment are strictly forbidden.
 - Installing arbitrary new dependencies without human approval.
+
+### ⏱️ Runtime Limits
+- Maximum execution time: 10 minutes per run.
+- Maximum time per command: 2 minutes.
 
 ---
 
 ## 3. Rollback Plan
 
 If the agent's work is invalid or breaks the build:
-
-1. **Do not merge** the agent's Pull Request.
-2. Close the Pull Request with a comment explaining the reason.
-3. Delete the agent's branch (`git branch -D test/duration-121` locally, or via GitHub UI).
-4. No changes reach `main`, so no production rollback is needed.
-5. If the agent was run in a cloud sandbox, destroy the sandbox environment.
+1. **Before merge:** Close the PR, delete the agent's branch, destroy the sandbox.
+2. **After merge (if a problem is found later):** Create a `git revert <merge-commit>` via a new Pull Request and delete the remote branch (`git push origin --delete test/duration-121`).
 
 ---
 
@@ -65,10 +65,6 @@ If the agent's work is invalid or breaks the build:
 
 - The background agent operates in **read-only mode** except for its own branch.
 - All agent-generated PRs require **human review and approval** before merging.
+- The approver must **NOT** be the person who launched the agent (separation of duties).
 - CI checks (tests, lint, typecheck, build) must pass.
-- The human reviewer verifies that the agent did not modify protected logic (`canBook()`).
 - The human reviewer verifies with `git diff --stat` that only `src/lib/availability.test.ts` changed.
-
----
-
-**Status:** Ready for execution in an isolated environment.
